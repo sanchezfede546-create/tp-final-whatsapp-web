@@ -1,0 +1,325 @@
+/* Reset básico: saca los márgenes raros que trae el navegador por defecto */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #0b141a;
+    color: #e9edef;
+}
+
+/* Layout general: sidebar + área de chat */
+.app-layout {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.sidebar {
+    background-color: #111b21;
+    padding: 16px;
+    overflow-y: auto;
+}
+
+.chat-area {
+    padding: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+/* A partir de 700px de ancho (tablet/desktop), sidebar y chat van lado a lado */
+@media (min-width: 700px) {
+    .app-layout {
+        flex-direction: row;
+    }
+
+    .sidebar {
+        width: 320px;
+        min-width: 320px;
+        border-right: 1px solid #2a3942;
+    }
+}
+
+/* Buscador */
+.search-input {
+    padding: 10px 16px;
+    margin: 12px 0 8px 0;
+    width: 100%;
+    border: none;
+    border-radius: 20px;
+    background-color: #2a3942;
+    color: #e9edef;
+    font-size: 14px;
+}
+
+.search-input:focus {
+    outline: 2px solid #00a884;
+}
+
+/* Lista de contactos */
+.contact-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-item {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    padding: 12px 0;
+    border-bottom: 1px solid #2a3942;
+}
+
+.contact-item:hover {
+    background-color: #202c33;
+}
+
+.contact-item h3 {
+    font-size: 16px;
+    color: #e9edef;
+}
+
+.contact-item p {
+    font-size: 14px;
+    color: #8696a0;
+}
+
+/* Form de agregar contacto */
+.add-contact-form {
+    display: flex;
+    gap: 8px;
+    padding: 16px 0;
+    align-items: center;
+}
+
+.add-contact-form input {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 6px;
+    background-color: #2a3942;
+    color: #e9edef;
+}
+
+.add-contact-form label {
+    display: none;
+}
+
+button {
+    background-color: #00a884;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background-color: #06cf9c;
+}
+
+/* Contenedor de toda la pantalla de chat (toolbar + mensajes + input) */
+.messages-container {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+.chat-toolbar {
+    margin-bottom: 8px;
+}
+
+.clear-history-btn {
+    background-color: transparent;
+    color: #8696a0;
+    border: 1px solid #2a3942;
+    font-size: 13px;
+}
+
+.clear-history-btn:hover {
+    background-color: #2a3942;
+    color: #e9edef;
+}
+
+/* Lista de mensajes: esta es la parte que scrollea */
+.messages-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 0;
+    width: 100%;
+}
+
+.message-bubble {
+    max-width: 65%;
+    padding: 6px 10px;
+    border-radius: 10px;
+}
+
+.message-bubble.sent {
+    background-color: #005c4b;
+    align-self: flex-end;
+    border-bottom-right-radius: 2px;
+}
+
+.message-bubble.received {
+    background-color: #202c33;
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
+}
+
+.message-author {
+    font-size: 12px;
+    color: #8696a0;
+    margin-bottom: 4px;
+}
+
+.message-content {
+    font-size: 15px;
+    color: #e9edef;
+}
+
+.delete-message-btn {
+    font-size: 11px;
+    padding: 2px 8px;
+    background-color: transparent;
+    color: #8696a0;
+    border: 1px solid #2a3942;
+    margin-top: 4px;
+}
+
+.delete-message-btn:hover {
+    background-color: #2a3942;
+    color: #e9edef;
+}
+
+/* Barra de "escribir mensaje", pegada siempre abajo */
+.message-form {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    padding-top: 12px;
+    background-color: #0b141a;
+    align-items: flex-end;
+}
+
+.message-input {
+    flex: 1;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 20px;
+    background-color: #2a3942;
+    color: #e9edef;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    resize: none;
+    min-height: 42px;
+    max-height: 120px;
+}
+
+.message-input:focus {
+    outline: 2px solid #00a884;
+}
+
+.message-input::placeholder {
+    color: #8696a0;
+}
+
+.send-btn {
+    border-radius: 20px;
+    padding: 10px 20px;
+}
+
+.sidebar-subtitle {
+    padding: 0 0 12px 0;
+    font-size: 14px;
+    color: #8696a0;
+    font-weight: normal;
+}
+
+.add-contact-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    padding: 12px 8px;
+    margin-top: 8px;
+    color: #00a884;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+.add-contact-link:hover {
+    background-color: #202c33;
+}
+
+.add-contact-link::before {
+    content: "+";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: #00a884;
+    color: white;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.add-contact-page-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 320px;
+    margin-top: 16px;
+}
+
+.add-contact-page-form label {
+    font-size: 14px;
+    color: #8696a0;
+}
+
+.add-contact-page-form input {
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: #2a3942;
+    color: #e9edef;
+}
+
+/* Por defecto (desktop) el link de volver no se ve, no hace falta */
+.back-link {
+    display: none;
+    color: #00a884;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+/* Solo en pantallas chicas: una vista a la vez */
+@media (max-width: 699px) {
+    .show-chat .sidebar {
+        display: none;
+    }
+
+    .show-list .chat-area {
+        display: none;
+    }
+
+    .back-link {
+        display: inline-block;
+    }
+}
