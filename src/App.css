@@ -1,4 +1,4 @@
-/* Reset básico: saca los márgenes raros que trae el navegador por defecto */
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -11,7 +11,7 @@ body {
     color: #e9edef;
 }
 
-/* Layout general: sidebar + área de chat */
+
 .app-layout {
     display: flex;
     flex-direction: column;
@@ -32,7 +32,7 @@ body {
     min-height: 0;
 }
 
-/* A partir de 700px de ancho (tablet/desktop), sidebar y chat van lado a lado */
+/* A partir de 700px de ancho el sidebar y el chat van lado a lado */
 @media (min-width: 700px) {
     .app-layout {
         flex-direction: row;
@@ -89,7 +89,7 @@ body {
     color: #8696a0;
 }
 
-/* Form de agregar contacto */
+
 .add-contact-form {
     display: flex;
     gap: 8px;
@@ -124,7 +124,7 @@ button:hover {
     background-color: #06cf9c;
 }
 
-/* Contenedor de toda la pantalla de chat (toolbar + mensajes + input) */
+
 .messages-container {
     display: flex;
     flex-direction: column;
@@ -148,7 +148,6 @@ button:hover {
     color: #e9edef;
 }
 
-/* Lista de mensajes: esta es la parte que scrollea */
 .messages-list {
     flex: 1;
     overflow-y: auto;
@@ -202,7 +201,7 @@ button:hover {
     color: #e9edef;
 }
 
-/* Barra de "escribir mensaje", pegada siempre abajo */
+
 .message-form {
     position: sticky;
     bottom: 0;
@@ -300,7 +299,7 @@ button:hover {
     color: #e9edef;
 }
 
-/* Por defecto (desktop) el link de volver no se ve, no hace falta */
+
 .back-link {
     display: none;
     color: #00a884;
